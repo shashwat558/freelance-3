@@ -38,10 +38,10 @@ export default function ContactPage() {
            </AnimatedSection>
         </div>
 
-        <div className="border border-stone-200 dark:border-stone-800 p-8 md:p-12 h-fit">
+        <AnimatedSection delay={0.4} type="slide-left" className="border border-stone-200 dark:border-stone-800 p-8 md:p-12 h-fit relative overflow-hidden bg-white/50 dark:bg-black/50 backdrop-blur-sm">
            <h2 className="text-3xl font-serif mb-8">Send a Message</h2>
            <ContactForm />
-        </div>
+        </AnimatedSection>
       </div>
     </div>
   );

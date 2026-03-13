@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Lato } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import ScrollProgress from "@/components/ScrollProgress";
 import Footer from "@/components/Footer";
 import { studioData } from "@/data/studio";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -43,6 +44,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ScrollProgress />
           <Navbar />
           <main className="min-h-screen pt-24 selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
             {children}

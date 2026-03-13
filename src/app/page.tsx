@@ -5,117 +5,96 @@ import { motion } from 'framer-motion';
 import { studioData } from '@/data/studio';
 import ProjectCard from '@/components/ProjectCard';
 import AnimatedSection from '@/components/AnimatedSection';
+import CreativeHero from '@/components/CreativeHero';
+import InteractiveMarquee from '@/components/InteractiveMarquee';
+import InteractiveServices from '@/components/InteractiveServices';
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-32 pb-32">
+    <div className="flex flex-col bg-stone-50 dark:bg-[#121212] overflow-x-hidden">
+      
       {/* Hero Section */}
-      <section className="relative px-6 md:px-12 pt-32 h-[95vh] flex flex-col justify-end pb-32">
-        <div className="max-w-[1920px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          
-          <div className="lg:col-span-8 relative z-10">
-            <motion.h1 
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[12vw] leading-[0.8] font-serif font-regular tracking-tight text-stone-900 dark:text-stone-100 mix-blend-exclusion"
-            >
-              Shaping<br/>
-              <span className="italic font-light text-stone-400 dark:text-stone-600">Spaces,</span><br/>
-              Transforming<br/>
-              <span className="italic font-light text-stone-400 dark:text-stone-600">Lives.</span>
-            </motion.h1>
-          </div>
+      <CreativeHero />
 
-          <div className="lg:col-span-4 flex flex-col justify-end gap-12 pb-4">
-            <motion.div
-               initial={{ opacity: 0 }}
-               animate={{ opacity: 1 }}
-               transition={{ delay: 0.5, duration: 1 }}
-               className="space-y-6"
-            >
-              <p className="text-lg md:text-xl font-light text-stone-600 dark:text-stone-400 leading-relaxed max-w-md">
-                {studioData.description}
-              </p>
-              <div className="w-12 h-[1px] bg-stone-900 dark:bg-stone-100" />
-              <Link href="/projects" className="inline-block text-sm font-bold uppercase tracking-widest hover:underline decoration-1 underline-offset-4">
-                 Explore Works
-              </Link>
-            </motion.div>
-          </div>
-
-        </div>
-
-        {/* Floating Abstract Element */}
-        <motion.div 
-           initial={{ scale: 0.8, opacity: 0 }}
-           animate={{ scale: 1, opacity: 1 }}
-           transition={{ duration: 1.5, ease: "easeOut" }}
-           className="absolute top-[20%] right-[10%] w-[30vw] h-[40vw] bg-stone-200 dark:bg-stone-800 rounded-full blur-[100px] -z-10 opacity-60 dark:opacity-30 mix-blend-multiply dark:mix-blend-screen pointer-events-none"
-        />
-      </section>
+      {/* Marquee Separator */}
+      <InteractiveMarquee />
 
       {/* Philosophy Statement */}
-      <section className="px-6 md:px-12 max-w-[1920px] mx-auto w-full">
-         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 py-24 border-t border-stone-200 dark:border-stone-800">
-            <AnimatedSection>
-               <h2 className="text-sm font-bold uppercase tracking-widest text-stone-500 mb-8">Philosophy</h2>
-            </AnimatedSection>
-            <AnimatedSection delay={0.2}>
-               <p className="text-4xl md:text-5xl lg:text-6xl font-serif leading-tight">
+      <section className="px-6 md:px-12 max-w-[1920px] mx-auto w-full relative z-10">
+         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 py-32 md:py-48">
+            <div className="sticky top-32 self-start">
+              <AnimatedSection>
+                 <h2 className="text-xs font-bold uppercase tracking-widest text-stone-500 mb-8">Philosophy</h2>
+                 <div className="w-12 h-[1px] bg-stone-900 dark:bg-stone-100 mb-8" />
+                 <p className="text-lg text-stone-600 dark:text-stone-400 max-w-md">
+                   {studioData.description}
+                 </p>
+              </AnimatedSection>
+            </div>
+            
+            <AnimatedSection delay={0.2} type="fade-in">
+               <p className="text-4xl md:text-5xl lg:text-7xl font-serif leading-[1.1] indent-12 md:indent-24">
                   &quot;{studioData.philosophy}&quot;
                </p>
+               <div className="mt-12 flex justify-end">
+                 <Link href="/about" className="text-sm font-bold uppercase tracking-widest hover:underline underline-offset-4 decoration-1">
+                   Read our story ↗
+                 </Link>
+               </div>
             </AnimatedSection>
          </div>
       </section>
 
       {/* Featured Projects */}
-      <section className="px-6 md:px-12 max-w-[1920px] mx-auto w-full">
-        <div className="flex justify-between items-end mb-16">
+      <section className="px-6 md:px-12 max-w-[1920px] mx-auto w-full pb-32">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-24 border-b border-stone-200 dark:border-stone-800 pb-12">
           <AnimatedSection>
-            <h2 className="text-[10vw] lg:text-[8vw] leading-none font-serif text-stone-900 dark:text-stone-100">
-              Selected<br/><span className="italic font-light text-stone-400">Works</span>
+            <h2 className="text-[12vw] lg:text-[10vw] leading-[0.8] font-serif text-stone-900 dark:text-stone-100 tracking-tight">
+              Selected<br/><span className="text-stone-300 dark:text-stone-700 italic pr-4">Works</span>
             </h2>
+          </AnimatedSection>
+          
+          <AnimatedSection delay={0.2} className="md:mb-4 shrink-0">
+             <Link href="/projects" className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-stone-500 transition-colors">
+                View All Projects
+                <span className="block w-2 h-2 bg-black dark:bg-white rounded-full group-hover:scale-75 transition-transform" />
+             </Link>
           </AnimatedSection>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:gap-x-12 gap-y-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:gap-x-24 gap-y-32">
            {studioData.projects.slice(0, 4).map((project, index) => (
-             <div key={project.id} className={index % 2 === 1 ? "md:mt-32" : ""}>
-               <AnimatedSection delay={index * 0.1}>
+             <div key={project.id} className={`${index % 2 === 1 ? "md:mt-48" : ""} group`}>
+               <AnimatedSection delay={index * 0.1} type="fade-up" className="relative">
+                 <div className="absolute -left-12 top-0 text-[10rem] font-serif text-stone-100 dark:text-stone-800 -z-10 leading-none opacity-0 group-hover:opacity-100 transition-opacity duration-700 select-none">
+                    0{index + 1}
+                 </div>
                  <ProjectCard project={project} />
                </AnimatedSection>
              </div>
            ))}
         </div>
+      </section>
 
-        <div className="mt-32 text-center">
-           <Link href="/projects" className="inline-flex items-center gap-4 px-8 py-4 border border-stone-300 dark:border-stone-700 rounded-full hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300">
-              <span className="text-sm font-bold uppercase tracking-widest">View All Projects</span>
+      {/* Services List - Interactive */}
+      <InteractiveServices />
+      
+      {/* Call to Action */}
+      <section className="py-32 px-6 md:px-12 text-center bg-stone-900 dark:bg-stone-100 text-stone-100 dark:text-stone-900">
+         <AnimatedSection type="zoom-in">
+           <h2 className="text-4xl md:text-6xl font-serif mb-8">Ready to start your project?</h2>
+           <p className="text-stone-400 dark:text-stone-600 mb-12 max-w-xl mx-auto text-lg font-light">
+             Let&apos;s create something extraordinary together. Reach out to discuss your vision.
+           </p>
+           <Link 
+             href="/contact" 
+             className="inline-block px-12 py-5 border border-stone-500 rounded-full hover:bg-white hover:text-black dark:hover:bg-black dark:hover:text-white transition-all duration-300 text-sm font-bold uppercase tracking-widest"
+           >
+             Get in Touch
            </Link>
-        </div>
+         </AnimatedSection>
       </section>
 
-      {/* Services List - Minimal */}
-      <section className="px-6 md:px-12 max-w-[1920px] mx-auto w-full py-24 border-t border-stone-200 dark:border-stone-800">
-         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4">
-               <h3 className="text-sm font-bold uppercase tracking-widest text-stone-500 mb-8">Our Expertise</h3>
-            </div>
-            <div className="lg:col-span-8">
-               <div className="space-y-8">
-                  {studioData.services.map((service, i) => (
-                     <AnimatedSection key={service} delay={i * 0.05}>
-                        <div className="group flex items-center justify-between py-6 border-b border-stone-200 dark:border-stone-800 hover:border-black dark:hover:border-white transition-colors cursor-default">
-                           <span className="text-2xl md:text-4xl font-light group-hover:italic transition-all duration-300">{service}</span>
-                           <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl">↗</span>
-                        </div>
-                     </AnimatedSection>
-                  ))}
-               </div>
-            </div>
-         </div>
-      </section>
     </div>
   );
 }
